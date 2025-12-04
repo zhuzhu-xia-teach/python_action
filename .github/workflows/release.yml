@@ -1,0 +1,25 @@
+name : Create Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - name: Create Executable
+      uses: sayyid5416/pyinstaller@v1
+      with:
+        python_ver: '3.12'
+        spec: 'main.py'
+        upload_exe_with_name: 'shrimp_package'
+        options: --onefile
+    - name: Release
+      uses: softprops/action-gh-release@v2
+      if: startWith(github.ref, 'refs/tags/')
+      with:
+          files: ./dist/**
